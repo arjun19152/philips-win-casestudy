@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WIN Presentation – Arjun Raj × Philips</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+  
+  :root {
+    --philips-blue: #0B5ED7;
+    --philips-dark: #0A1628;
+    --philips-light: #E8F0FE;
+    --accent: #00B4D8;
+    --accent2: #48CAE4;
+    --warm: #F77F00;
+    --success: #06D6A0;
+    --bg: #F8FAFD;
+    --text: #1A2332;
+    --muted: #5A6B80;
+    --card: #FFFFFF;
+    --border: #E2E8F0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Navigation */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    height: 56px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-brand { font-weight: 700; color: var(--philips-blue); font-size: 0.85rem; letter-spacing: 0.5px; }
+  .nav-dots { display: flex; gap: 8px; }
+  .nav-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--border); cursor: pointer;
+    transition: all 0.3s;
+    border: none;
+  }
+  .nav-dot.active, .nav-dot:hover { background: var(--philips-blue); transform: scale(1.2); }
+
+  /* Slide base */
+  .slide {
+    min-height: 100vh;
+    padding: 80px 24px 60px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .slide-inner {
+    max-width: 960px; width: 100%;
+  }
+
+  /* Slide 1 - Title */
+  .slide-title {
+    background: linear-gradient(135deg, var(--philips-dark) 0%, #0D2B5E 50%, var(--philips-blue) 100%);
+    color: white;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .slide-title::before {
+    content: '';
+    position: absolute; top: -50%; right: -20%;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,180,216,0.15) 0%, transparent 70%);
+  }
+  .slide-title .slide-inner { position: relative; z-index: 1; }
+  .company-tag {
+    display: inline-block;
+    padding: 6px 20px;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    color: var(--accent2);
+  }
+  .title-name {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    margin-bottom: 8px;
+    letter-spacing: -1px;
+  }
+  .title-role {
+    font-size: clamp(1rem, 2.5vw, 1.35rem);
+    font-weight: 300;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 40px;
+  }
+  .title-statement {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    font-weight: 400;
+    max-width: 680px;
+    margin: 0 auto;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.85);
+    border-top: 1px solid rgba(255,255,255,0.15);
+    padding-top: 32px;
+  }
+  .highlight { color: var(--accent2); font-weight: 600; }
+
+  /* Section labels */
+  .section-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--philips-blue);
+    margin-bottom: 16px;
+  }
+  .section-label::before {
+    content: '';
+    width: 24px; height: 2px;
+    background: var(--philips-blue);
+  }
+  .section-heading {
+    font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+    font-weight: 700;
+    color: var(--philips-dark);
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+  }
+  .section-sub {
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin-bottom: 40px;
+    max-width: 600px;
+  }
+
+  /* Cards */
+  .card-grid {
+    display: grid;
+    gap: 16px;
+  }
+  .card-grid-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .card-grid-3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    transition: all 0.3s;
+    position: relative;
+  }
+  .card:hover {
+    border-color: var(--philips-blue);
+    box-shadow: 0 4px 24px rgba(11,94,215,0.08);
+    transform: translateY(-2px);
+  }
+  .card-num {
+    width: 32px; height: 32px;
+    background: var(--philips-light);
+    color: var(--philips-blue);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .card-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--philips-dark);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  .card-text {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* WIN Cards */
+  .win-section { margin-bottom: 32px; }
+  .win-header {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 16px;
+  }
+  .win-letter {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: white;
+    flex-shrink: 0;
+  }
+  .win-w { background: var(--philips-blue); }
+  .win-i { background: var(--warm); }
+  .win-n { background: var(--success); }
+  .win-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--philips-dark);
+  }
+  .win-body {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .win-body p {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-bottom: 10px;
+    line-height: 1.65;
+  }
+  .win-body p:last-child { margin-bottom: 0; }
+  .win-body strong { color: var(--text); font-weight: 600; }
+
+  /* Timeline */
+  .timeline { display: flex; flex-direction: column; gap: 0; }
+  .tl-phase {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 0;
+    min-height: 180px;
+  }
+  .tl-left {
+    position: relative;
+    display: flex; flex-direction: column; align-items: center;
+    padding-top: 28px;
+  }
+  .tl-badge {
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: white;
+    white-space: nowrap;
+    z-index: 1;
+  }
+  .tl-line {
+    width: 2px;
+    flex: 1;
+    margin-top: 8px;
+  }
+  .phase-1 .tl-badge, .phase-1 .tl-line { background: var(--philips-blue); }
+  .phase-2 .tl-badge, .phase-2 .tl-line { background: var(--warm); }
+  .phase-3 .tl-badge, .phase-3 .tl-line { background: var(--success); }
+
+  .tl-content {
+    padding: 16px 0 24px 24px;
+    border-left: none;
+  }
+  .tl-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--philips-dark);
+    margin-bottom: 4px;
+  }
+  .tl-goal {
+    font-size: 0.82rem;
+    color: var(--philips-blue);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .tl-items {
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .tl-item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 10px;
+    align-items: start;
+  }
+  .tl-icon {
+    width: 20px; height: 20px;
+    background: var(--philips-light);
+    border-radius: 5px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.6rem;
+    color: var(--philips-blue);
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+  .tl-item-text {
+    font-size: 0.84rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* Metric badges */
+  .metric-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 12px;
+  }
+  .metric-badge {
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    background: var(--philips-light);
+    color: var(--philips-blue);
+  }
+
+  /* Outcome slide */
+  .outcome-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .outcome-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 24px;
+  }
+  .outcome-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    margin-bottom: 16px;
+    color: white;
+  }
+  .oi-blue { background: var(--philips-blue); }
+  .oi-warm { background: var(--warm); }
+  .oi-green { background: var(--success); }
+  .outcome-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--philips-dark);
+    margin-bottom: 10px;
+  }
+  .outcome-list {
+    list-style: none;
+  }
+  .outcome-list li {
+    font-size: 0.84rem;
+    color: var(--muted);
+    padding: 4px 0;
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .outcome-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--philips-blue);
+    font-weight: 600;
+  }
+
+  /* Closing */
+  .slide-closing {
+    background: linear-gradient(135deg, var(--philips-dark) 0%, #0D2B5E 100%);
+    color: white;
+    text-align: center;
+  }
+  .closing-text {
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    font-weight: 400;
+    max-width: 640px;
+    margin: 0 auto 32px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.85);
+  }
+  .closing-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: var(--accent2);
+  }
+  .closing-links {
+    margin-top: 12px;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* Fit slide accent */
+  .fit-card { border-left: 3px solid var(--philips-blue); }
+  .fit-card .card-num { background: var(--philips-blue); color: white; }
+
+  /* Tag */
+  .tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    background: rgba(11,94,215,0.08);
+    color: var(--philips-blue);
+    margin-right: 4px;
+    margin-top: 6px;
+  }
+
+  /* Mobile */
+  @media (max-width: 640px) {
+    .slide { padding: 72px 16px 48px; }
+    .tl-phase { grid-template-columns: 90px 1fr; }
+    .tl-badge { font-size: 0.6rem; padding: 5px 10px; }
+    .nav { padding: 0 16px; }
+    .card { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-brand">WIN PRESENTATION</div>
+  <div class="nav-dots">
+    <button class="nav-dot active" onclick="goSlide(0)" title="Title"></button>
+    <button class="nav-dot" onclick="goSlide(1)" title="Company Understanding"></button>
+    <button class="nav-dot" onclick="goSlide(2)" title="My Fit"></button>
+    <button class="nav-dot" onclick="goSlide(3)" title="WIN"></button>
+    <button class="nav-dot" onclick="goSlide(4)" title="Execution Plan"></button>
+    <button class="nav-dot" onclick="goSlide(5)" title="Outcomes"></button>
+    <button class="nav-dot" onclick="goSlide(6)" title="Close"></button>
+  </div>
+</nav>
+
+<!-- SLIDE 1: TITLE -->
+<section class="slide slide-title" id="s0">
+  <div class="slide-inner">
+    <div class="company-tag">Philips · Connected Care · Sleep & Respiratory</div>
+    <h1 class="title-name">Arjun Raj</h1>
+    <p class="title-role">Product Owner — Sleep & Respiratory Diagnostics & Therapy</p>
+    <p class="title-statement">
+      A Product Owner who has built <span class="highlight">IoMT platforms serving 30,000+ daily users</span>, managed <span class="highlight">20M+ connected devices at scale</span>, and shipped AI-driven healthcare products — now ready to help Philips rebuild and scale its sleep &amp; respiratory software ecosystem during the most critical chapter in its history.
+    </p>
+  </div>
+</section>
+
+<!-- SLIDE 2: COMPANY UNDERSTANDING -->
+<section class="slide" id="s1">
+  <div class="slide-inner">
+    <div class="section-label">Slide 2</div>
+    <h2 class="section-heading">What Philips is navigating right now</h2>
+    <p class="section-sub">Based on public filings, FDA actions, earnings calls, and product analysis — these are the most pressing challenges facing the Sleep & Respiratory Care division.</p>
+    <div class="card-grid card-grid-2">
+      <div class="card">
+        <div class="card-num">01</div>
+        <div class="card-title">Consent Decree: Rebuilding under FDA watch</div>
+        <div class="card-text">After the 2021 recall of 15M+ CPAP/BiPAP devices, Philips Respironics entered a consent decree with the DOJ/FDA. No new sleep therapy devices can be sold in the US until compliance milestones are met — a process estimated at 5–7 years. Every software release, quality process, and device update now requires stricter documentation and validation. This fundamentally changes how the product team works.</div>
+      </div>
+      <div class="card">
+        <div class="card-num">02</div>
+        <div class="card-title">Market share loss to ResMed and emerging players</div>
+        <div class="card-text">While Philips was frozen in the US, ResMed captured roughly half of Philips' prior market position. Emerging players like BMC Medical and Inspire Medical are gaining ground in both hardware and software. The $6.9B sleep apnea market is projected to reach $11.6B by 2032 — Philips risks being sidelined if it doesn't strengthen its software and international presence fast.</div>
+      </div>
+      <div class="card">
+        <div class="card-num">03</div>
+        <div class="card-title">Software platforms need modernization</div>
+        <div class="card-text">Care Orchestrator and DreamMapper are the backbone of Philips' connected care strategy, but the platforms carry legacy tech debt (ActiveX references in documentation, fragmented integrations). While competitors invest in AI-driven patient insights and seamless mobile experiences, Philips needs its software to become the moat that retains providers and patients during the hardware freeze.</div>
+      </div>
+      <div class="card">
+        <div class="card-num">04</div>
+        <div class="card-title">Connected Care growth lags other segments</div>
+        <div class="card-text">In FY2025, Connected Care posted only 3% comparable sales growth vs. 8% for Personal Health. The division's 10.7% EBITA margin trails the group average. With the emergency care business divested, the segment depends even more on sleep & respiratory software and services to drive margin expansion and hit the mid-teens EBITA target by 2028.</div>
+      </div>
+      <div class="card">
+        <div class="card-num">05</div>
+        <div class="card-title">International scale-up is the near-term growth lever</div>
+        <div class="card-text">With the US blocked for device sales, international markets — India, Southeast Asia, Europe — are critical. But these markets have different regulatory standards, connectivity challenges, and provider workflows. The product team must adapt platforms to serve diverse markets while maintaining a single, quality-compliant architecture that satisfies FDA-level rigor everywhere.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 3: MY FIT -->
+<section class="slide" id="s2">
+  <div class="slide-inner">
+    <div class="section-label">Slide 3</div>
+    <h2 class="section-heading">Why my experience maps to these problems</h2>
+    <p class="section-sub">Not every skill transfers equally. Here are the specific parts of my background that are directly relevant to what Philips needs right now.</p>
+    <div class="card-grid card-grid-2">
+      <div class="card fit-card">
+        <div class="card-num">01</div>
+        <div class="card-title">Built an IoMT backend for real-time health monitoring</div>
+        <div class="card-text">At Jio, I led the development of a scalable IoMT platform that onboarded BLE-based healthcare devices and enabled AI-driven health monitoring for 30,000+ daily users during Char Dham Yatra. This is structurally similar to what Care Orchestrator does — connecting devices, collecting therapy data, and enabling remote clinical decisions.</div>
+        <div><span class="tag">IoMT</span><span class="tag">BLE Devices</span><span class="tag">Real-time Monitoring</span></div>
+      </div>
+      <div class="card fit-card">
+        <div class="card-num">02</div>
+        <div class="card-title">Managed 20M+ connected devices with cloud + AI</div>
+        <div class="card-text">JioHome Cloud managed 20M+ devices with 15K+ daily onboardings. I launched AI-driven telemetry monitoring and a RAG-based support chatbot that reduced support load by 60%. Philips has millions of active sleep devices globally — this kind of scale experience translates directly to managing device fleets, telemetry pipelines, and provider support workflows.</div>
+        <div><span class="tag">Device Management</span><span class="tag">Telemetry</span><span class="tag">AI Chatbot</span></div>
+      </div>
+      <div class="card fit-card">
+        <div class="card-num">03</div>
+        <div class="card-title">Shipped a state-approved health platform under regulatory constraints</div>
+        <div class="card-text">Jio Boond, the blood bank management system I owned, required state government approval and deployment across 6+ Maharashtra blood banks. Working under regulatory requirements — where documentation, validation, and traceability are non-negotiable — is exactly the discipline Philips needs as it rebuilds quality systems under the consent decree.</div>
+        <div><span class="tag">Regulatory</span><span class="tag">HealthTech</span><span class="tag">Compliance</span></div>
+      </div>
+      <div class="card fit-card">
+        <div class="card-num">04</div>
+        <div class="card-title">Built B2B service platforms for enterprise customers</div>
+        <div class="card-text">The JioHealth Service Portal centralized billing, ticketing, and service activation for enterprise clients — reducing issue resolution time by 50% and improving management efficiency by 80%. Philips' homecare providers and DME companies need exactly this: streamlined onboarding, compliance tracking, and service management through a unified portal.</div>
+        <div><span class="tag">B2B Platform</span><span class="tag">Service Enablement</span><span class="tag">Enterprise</span></div>
+      </div>
+      <div class="card fit-card">
+        <div class="card-num">05</div>
+        <div class="card-title">Driven measurable revenue growth through platform strategy</div>
+        <div class="card-text">JioThings Ace, the unified IoT management platform I helped define and scale, delivered 165% revenue growth across multiple IoT verticals. Philips' Connected Care segment needs exactly this kind of platform thinking — consolidating fragmented products into a unified, monetizable ecosystem that drives both top-line growth and margin expansion.</div>
+        <div><span class="tag">Platform Strategy</span><span class="tag">Revenue Growth</span><span class="tag">IoT</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 4: WIN -->
+<section class="slide" id="s3">
+  <div class="slide-inner">
+    <div class="section-label">Slide 4</div>
+    <h2 class="section-heading">The WIN Framework</h2>
+    <p class="section-sub">What I understand, what impact I can create, and what I would do next.</p>
+
+    <!-- W -->
+    <div class="win-section">
+      <div class="win-header">
+        <div class="win-letter win-w">W</div>
+        <div class="win-title">What I understand about the problem</div>
+      </div>
+      <div class="win-body">
+        <p><strong>Philips' sleep & respiratory care division is in a rebuilding phase.</strong> The consent decree has frozen US hardware sales and imposed strict quality requirements. The company lost significant market share to ResMed and others during the recall period. Revenue from Connected Care grew only 3% in FY2025.</p>
+        <p><strong>Software is now the battleground.</strong> While hardware sales are restricted in the US, software platforms like Care Orchestrator and DreamMapper remain active for servicing existing patients. These platforms are Philips' primary touchpoint with providers and patients — but they carry legacy tech debt and face growing competition from ResMed's AirView and myAir ecosystems.</p>
+        <p><strong>International markets are the growth lever.</strong> Outside the US, Philips can still sell new devices. But scaling into markets like India, Southeast Asia, and parts of Europe requires adapting the platform for different connectivity conditions, regulatory frameworks, and clinical workflows — all while maintaining FDA-grade quality standards.</p>
+      </div>
+    </div>
+
+    <!-- I -->
+    <div class="win-section">
+      <div class="win-header">
+        <div class="win-letter win-i">I</div>
+        <div class="win-title">Impact I can create from my past work</div>
+      </div>
+      <div class="win-body">
+        <p><strong>I've built exactly this type of system.</strong> The IoMT platform I developed at Jio onboarded BLE healthcare devices, ran AI-driven analytics on real-time health data, and served thousands of concurrent users. This maps directly to how Care Orchestrator connects PAP devices and surfaces therapy adherence data for clinicians.</p>
+        <p><strong>I understand what it takes to work under regulatory scrutiny.</strong> Jio Boond required state-level health approvals. Every feature, every data flow, every release had to be documented and validated. I can bring this rigor to a consent decree environment where quality system compliance is the highest priority.</p>
+        <p><strong>I've reduced support load through intelligent automation.</strong> The RAG-based chatbot I launched for JioHome Cloud cut support queries by 60%. Philips' existing patient and provider support workflows could benefit from similar AI-driven self-service tools — reducing operational cost while improving response time.</p>
+      </div>
+    </div>
+
+    <!-- N -->
+    <div class="win-section">
+      <div class="win-header">
+        <div class="win-letter win-n">N</div>
+        <div class="win-title">Next steps I would execute in months 1–6</div>
+      </div>
+      <div class="win-body">
+        <p><strong>Month 1:</strong> Map the full product landscape — how Care Orchestrator, DreamMapper, and device firmware interact. Understand the consent decree's exact quality requirements for software releases. Shadow the scrum team, review the backlog, and identify the top 5 user pain points from provider feedback and support tickets.</p>
+        <p><strong>Months 2–3:</strong> Prioritize and ship quick wins — backlog items that improve provider workflow efficiency or patient adherence tracking without requiring new regulatory submissions. Establish clear acceptance criteria and traceability documentation for every story to align with FDA Quality System Regulation expectations.</p>
+        <p><strong>Months 4–6:</strong> Propose and begin executing a roadmap for AI-powered adherence insights, improved telemetry monitoring, and internationalization of platform features. Work with engineering to assess where the platform needs architectural improvements to support diverse market requirements while maintaining a compliant core.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 5: EXECUTION PLAN -->
+<section class="slide" id="s4">
+  <div class="slide-inner">
+    <div class="section-label">Slide 5</div>
+    <h2 class="section-heading">Execution Plan: First 6 Months</h2>
+    <p class="section-sub">A realistic, phased approach to delivering value while respecting the regulatory constraints.</p>
+
+    <div class="timeline">
+      <!-- Phase 1 -->
+      <div class="tl-phase phase-1">
+        <div class="tl-left">
+          <div class="tl-badge">DAYS 1–30</div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-title">Learn, Listen, Map</div>
+          <div class="tl-goal">Goal: Build accurate mental models of product, process, and people</div>
+          <div class="tl-items">
+            <div class="tl-item">
+              <div class="tl-icon">→</div>
+              <div class="tl-item-text">Map Care Orchestrator's full architecture — data flows, device integrations, EMR/billing touchpoints, and regulatory checkpoints</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-icon">→</div>
+              <div class="tl-item-text">Review consent decree requirements specific to software quality — understand what can and cannot be shipped without additional validation</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-icon">→</div>
+              <div class="tl-item-text">Shadow clinical stakeholders and homecare providers to understand real workflow pain points vs. assumed ones</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-icon">→</div>
+              <div class="tl-item-text">Audit the current backlog — identify orphaned stories, misaligned priorities, and quick-win items</div>
+            </div>
+          </div>
+          <div class="metric-row">
+            <span class="metric-badge">Backlog audit complete</span>
+            <span class="metric-badge">Stakeholder map documented</span>
+            <span class="metric-badge">First sprint contribution</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 2 -->
+      <div class="tl-phase phase-2">
+        <div class="tl-left">
+          <div class="tl-badge">DAYS 31–90</div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-title">Deliver Quick Wins, Build Trust</div>
+          <div class="tl-goal">Goal: Ship tangible improvements that providers and internal teams notice</div>
+          <div class="tl-items">
+            <div class="tl-item">
+              <div class="tl-icon">→</div>
+              <div class="tl-item-text">Prioritize and ship 3–5 backlog items focused on provider-facing workflow improvements (alert management, compliance reporting, data export)</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-icon">→</div>
+              <div class="tl-item-text">Introduce structured acceptance criteria with traceability tags in every user story to build a compliance-ready documentation habit</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-icon">→</div>
+              <div class="tl-item-text">Set up a lightweight feedback loop with 3–5 DME providers or clinicians to validate feature impact before and after deployment</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-icon">→</div>
+              <div class="tl-item-text">Identify support ticket patterns and propose areas where self-service or guided troubleshooting could reduce operational load</div>
+            </div>
+          </div>
+          <div class="metric-row">
+            <span class="metric-badge">3–5 features shipped</span>
+            <span class="metric-badge">Provider feedback loop active</span>
+            <span class="metric-badge">Story compliance score ≥90%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 3 -->
+      <div class="tl-phase phase-3">
+        <div class="tl-left">
+          <div class="tl-badge">MONTHS 3–6</div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-title">Scale Impact, Shape Roadmap</div>
+          <div class="tl-goal">Goal: Contribute to strategic direction and begin platform-level improvements</div>
+          <div class="tl-items">
+            <div class="tl-item">
+              <div class="tl-icon">→</div>
+              <div class="tl-item-text">Draft a proposal for AI-enhanced adherence prediction — using existing therapy data to flag at-risk patients before they drop off</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-icon">→</div>
+              <div class="tl-item-text">Identify platform internationalization gaps and propose adaptation layers for high-priority markets (India, Southeast Asia)</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-icon">→</div>
+              <div class="tl-item-text">Collaborate with quality teams to streamline the software release validation process — reducing cycle time without compromising compliance</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-icon">→</div>
+              <div class="tl-item-text">Present a 12-month product vision to stakeholders informed by provider feedback, market data, and competitive analysis</div>
+            </div>
+          </div>
+          <div class="metric-row">
+            <span class="metric-badge">AI proposal submitted</span>
+            <span class="metric-badge">Internationalization gaps mapped</span>
+            <span class="metric-badge">12-month vision shared</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 6: OUTCOMES -->
+<section class="slide" id="s5">
+  <div class="slide-inner">
+    <div class="section-label">Slide 6</div>
+    <h2 class="section-heading">What success looks like</h2>
+    <p class="section-sub">Clear outcomes, measurable metrics, and the guardrails I would watch.</p>
+
+    <div class="outcome-grid">
+      <div class="outcome-card">
+        <div class="outcome-icon oi-blue">📊</div>
+        <div class="outcome-title">Business Results I Aim For</div>
+        <ul class="outcome-list">
+          <li>Higher provider engagement with Care Orchestrator — measured by daily active sessions and feature adoption</li>
+          <li>Improved patient therapy adherence rates through better platform-driven interventions</li>
+          <li>Faster sprint velocity with zero quality regressions — shipping more, without compromising compliance</li>
+          <li>Reduced support ticket volume through self-service improvements and smarter alerting</li>
+        </ul>
+      </div>
+      <div class="outcome-card">
+        <div class="outcome-icon oi-warm">📐</div>
+        <div class="outcome-title">How Success Would Be Measured</div>
+        <ul class="outcome-list">
+          <li>Provider NPS or satisfaction score for platform experience</li>
+          <li>90-day patient adherence rate (% using therapy ≥4hrs/night on 70%+ nights)</li>
+          <li>Sprint completion rate and story acceptance quality score</li>
+          <li>Support ticket deflection rate after self-service feature launch</li>
+          <li>Time-to-release for compliant software updates</li>
+        </ul>
+      </div>
+      <div class="outcome-card">
+        <div class="outcome-icon oi-green">🛡️</div>
+        <div class="outcome-title">Guardrails I Would Watch</div>
+        <ul class="outcome-list">
+          <li>Zero non-conformances on FDA quality audits related to software deliverables</li>
+          <li>No feature launches without complete traceability documentation</li>
+          <li>Patient data privacy compliance across all international deployments</li>
+          <li>Stakeholder alignment — no major scope creep without documented change control</li>
+          <li>Clinical safety validation for any AI-driven feature before patient exposure</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 7: CLOSING -->
+<section class="slide slide-closing" id="s6">
+  <div class="slide-inner">
+    <div class="company-tag" style="margin-bottom:40px;">Thank You</div>
+    <p class="closing-text">
+      Philips is rebuilding one of the most important healthcare product lines in the world — under more scrutiny and higher stakes than ever before. I've spent the last three years building healthcare and IoT platforms that had to work at scale, under constraints, and with real consequences for real users. I'd welcome the chance to bring that experience to a team and a mission that matters this much.
+    </p>
+    <div class="closing-name">ARJUN RAJ</div>
+    <div class="closing-links">arjun19152@iiitd.ac.in · +91-6361507927 · linkedin.com/in/arjunraj18</div>
+  </div>
+</section>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const dots = document.querySelectorAll('.nav-dot');
+
+  function goSlide(i) {
+    slides[i].scrollIntoView({ behavior: 'smooth' });
+  }
+
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const idx = Array.from(slides).indexOf(e.target);
+        dots.forEach((d,i) => d.classList.toggle('active', i === idx));
+      }
+    });
+  }, { threshold: 0.4 });
+
+  slides.forEach(s => obs.observe(s));
+</script>
+</body>
+</html>
